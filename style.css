@@ -1,0 +1,333 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    position: relative;
+    min-height: 100vh;
+    padding: 90px 20px 30px;
+    background-color: #eaf5eb;
+    background-image:
+        radial-gradient(ellipse at 15% 20%, rgba(255,255,255,0.85), transparent 45%),
+        radial-gradient(ellipse at 85% 75%, rgba(200,230,201,0.55), transparent 50%),
+        radial-gradient(ellipse at 50% 50%, #f7fbf7 0%, #eaf5eb 65%, #dcefe0 100%);
+    background-attachment: fixed;
+    font-family: Arial, sans-serif;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* Folhas decorativas no fundo */
+body::before,
+body::after {
+    position: fixed;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.16;
+    font-size: 180px;
+    line-height: 1;
+    color: #4caf50;
+}
+
+body::before {
+    content: "🌿";
+    top: 15%;
+    left: -35px;
+    transform: rotate(-25deg);
+}
+
+body::after {
+    content: "🍃";
+    right: -25px;
+    bottom: 8%;
+    transform: rotate(25deg);
+}
+
+/* Logotipo original */
+.logo-container {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.logo-circular {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #2e7d32;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    background-color: #ffffff;
+}
+
+/* Botão de acessibilidade */
+.acessibilidade-container {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+}
+
+#btn-alto-contraste {
+    width: auto;
+    padding: 10px 18px;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 20px;
+    background-color: #1b5e20;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+}
+
+#btn-alto-contraste:hover {
+    background-color: #2e7d32;
+}
+
+#btn-alto-contraste:focus-visible {
+    outline: 4px solid #000000;
+    outline-offset: 2px;
+}
+
+/* Calculadora */
+main {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+}
+
+.calculadora {
+    padding: 30px;
+    background-color: rgba(255, 255, 255, 0.96);
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+header {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 15px;
+    color: #14532d;
+}
+
+header p {
+    color: #334155;
+    line-height: 1.5;
+}
+
+/* Seções e emojis nos títulos */
+fieldset {
+    margin-bottom: 25px;
+    padding: 20px;
+    border: 2px solid #c8e8d2;
+    border-radius: 12px;
+}
+
+legend {
+    padding: 0 10px;
+    color: #14532d;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* Adiciona os emojis sem alterar o HTML */
+fieldset:nth-of-type(1) legend::before {
+    content: "🏛️ ";
+}
+
+fieldset:nth-of-type(2) legend::before {
+    content: "⚡ ";
+}
+
+fieldset:nth-of-type(3) legend::before {
+    content: "💧 ";
+}
+
+fieldset:nth-of-type(4) legend::before {
+    content: "🚌 ";
+}
+
+fieldset:nth-of-type(5) legend::before {
+    content: "♻️ ";
+}
+
+/* Campos do formulário */
+.campo {
+    margin-bottom: 18px;
+}
+
+.campo:last-child {
+    margin-bottom: 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 7px;
+    color: #334155;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #b8c2ce;
+    border-radius: 8px;
+    font-size: 16px;
+    background-color: #ffffff;
+    color: #000000;
+}
+
+input:focus {
+    outline: 3px solid #2e7d32;
+    border-color: #1b5e20;
+}
+
+/* Botão de cálculo */
+button[type="submit"] {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background-color: #2e7d32;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button[type="submit"]:hover {
+    background-color: #1b5e20;
+}
+
+button[type="submit"]:focus-visible {
+    outline: 4px solid #000000;
+    outline-offset: 3px;
+}
+
+/* Resultado */
+#resultado {
+    display: block;
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 10px;
+    background-color: #f1f8e9;
+    color: #1b5e20;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* Alto contraste */
+body.alto-contraste {
+    background: #000000 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+}
+
+body.alto-contraste::before,
+body.alto-contraste::after {
+    display: none;
+}
+
+body.alto-contraste .calculadora {
+    background-color: #000000 !important;
+    border: 3px solid #ffff00 !important;
+    box-shadow: none !important;
+}
+
+body.alto-contraste h1,
+body.alto-contraste legend,
+body.alto-contraste label,
+body.alto-contraste header p,
+body.alto-contraste strong,
+body.alto-contraste em {
+    color: #ffff00 !important;
+}
+
+body.alto-contraste fieldset {
+    border: 2px solid #ffff00 !important;
+}
+
+body.alto-contraste input {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border: 2px solid #ffff00 !important;
+}
+
+body.alto-contraste input:focus {
+    outline: 3px solid #ffffff !important;
+    border-color: #ffffff !important;
+}
+
+body.alto-contraste button[type="submit"],
+body.alto-contraste #btn-alto-contraste {
+    background-color: #ffff00 !important;
+    color: #000000 !important;
+    border: 3px solid #ffffff !important;
+    font-weight: bold !important;
+}
+
+body.alto-contraste button[type="submit"]:hover,
+body.alto-contraste #btn-alto-contraste:hover {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border-color: #ffff00 !important;
+}
+
+body.alto-contraste button:focus-visible,
+body.alto-contraste input:focus-visible {
+    outline: 4px solid #ffffff !important;
+    outline-offset: 2px;
+}
+
+body.alto-contraste #resultado {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border: 3px solid #ffff00 !important;
+}
+
+body.alto-contraste .logo-circular {
+    border: 3px solid #ffff00 !important;
+    background-color: #000000 !important;
+}
+
+/* Compatibilidade com alto contraste do sistema */
+@media (forced-colors: active) {
+    .calculadora,
+    fieldset,
+    input,
+    button,
+    #resultado {
+        border: 2px solid CanvasText !important;
+    }
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+    body {
+        padding-top: 110px;
+    }
+
+    .calculadora {
+        padding: 20px;
+    }
+
+    .logo-circular {
+        width: 60px;
+        height: 60px;
+    }
+
+    #btn-alto-contraste {
+        font-size: 13px;
+        padding: 8px 12px;
+    }
+}
